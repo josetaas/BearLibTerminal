@@ -25,6 +25,7 @@ file(GLOB TERMINAL_HEADERS ./Source/*.hpp ./Source/*.h)
 list(APPEND TERMINAL_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/Include/C/BearLibTerminal.h")
 if(APPLE)
 	file(GLOB TERMINAL_SOURCES ./Source/*.cpp ./Source/*.mm)
+	list(REMOVE_ITEM TERMINAL_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/Source/MacOSWindow.mm)
 else()
 	file(GLOB TERMINAL_SOURCES ./Source/*.cpp) # FIXME: manual selection
 endif()
@@ -39,7 +40,7 @@ endif()
 set(CMAKE_CXX_FLAGS_DEBUG "-O0 -g3")
 
 # Common flags
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++0x")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++14")
 set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -fvisibility=hidden")
 if(WIN32)
 	set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DUNICODE")
