@@ -1888,7 +1888,12 @@ namespace BearLibTerminal
 
 		if (viewport_size != stage_size)
 		{
-			if (m_vars[TK_FULLSCREEN])
+			// Stretch on fullscreen OR when the physical viewport is an integer multiple
+			// of the stage (e.g. Retina 2x/3x HiDPI displays).
+			bool is_integer_scale = stage_size.Area() > 0 &&
+				viewport_size.width  % stage_size.width  == 0 &&
+				viewport_size.height % stage_size.height == 0;
+			if (m_vars[TK_FULLSCREEN] || is_integer_scale)
 			{
 				// Stretch
 				float viewport_ratio = viewport_size.width / (float)viewport_size.height;

@@ -466,8 +466,9 @@ namespace BearLibTerminal
     
     Size CocoaWindow::GetActualSize()
     {
-        NSRect frame = [[m_impl->m_window contentView] frame];
-        return Size(frame.size.width, frame.size.height);
+        NSView* view = [m_impl->m_window contentView];
+        NSRect backingBounds = [view convertRectToBacking:[view bounds]];
+        return Size(backingBounds.size.width, backingBounds.size.height);
     }
     
     void CocoaWindow::SetTitle(const std::wstring& title)
